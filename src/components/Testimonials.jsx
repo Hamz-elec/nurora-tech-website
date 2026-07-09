@@ -1,11 +1,11 @@
 import SectionHeading from './SectionHeading'
 import { testimonialsSection } from '../data/content'
 
-// Marques placeholder affichées en défilement continu.
-const logos = ['Atelier Nord', 'Studio Verre', 'Kaïros', 'Flux Digital', 'Marée Haute', 'Sillage']
+// Clients affichés en défilement continu.
+const logos = ['Adeo', 'Qantas', 'Jus Mundi']
 
 export default function Testimonials() {
-  const track = [...logos, ...logos]
+  const track = [...logos, ...logos, ...logos, ...logos]
 
   return (
     <section id="realisations-preview" className="section container-px">
@@ -20,7 +20,7 @@ export default function Testimonials() {
           {track.map((logo, i) => (
             <span
               key={`${logo}-${i}`}
-              className="font-display text-xl md:text-2xl text-mist/50 whitespace-nowrap select-none"
+              className="font-display font-semibold text-xl md:text-2xl tracking-tight text-paper/40 whitespace-nowrap select-none"
             >
               {logo}
             </span>

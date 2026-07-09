@@ -3,12 +3,16 @@ import SectionHeading from './SectionHeading'
 import { expertise } from '../data/content'
 import { fadeUp, revealProps } from '../hooks/useScrollReveal'
 
-// Dégradés distincts par carte pour remplacer les photos, en gardant
-// une ambiance "workspace minimal" cohérente avec le reste du design.
-const gradients = {
-  'workspace-1': 'from-accent/30 via-ink-700 to-ink-800',
-  'workspace-2': 'from-ink-700 via-accent-dim/25 to-ink-800',
-  'workspace-3': 'from-ink-700 via-ink-800 to-accent/20',
+// Une image thématique par pilier d'expertise (photos libres de droits,
+// Unsplash). Pour remplacer par vos propres visuels : déposez vos fichiers
+// dans src/assets/ et remplacez ces URLs par vos imports locaux.
+const images = {
+  'workspace-1':
+    'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80', // acquisition digitale : statistiques / dashboard sur laptop
+  'workspace-2':
+    'https://images.unsplash.com/photo-1716191299980-a6e8827ba10b?auto=format&fit=crop&w=800&q=80', // automatisation opérationnelle : bras robotisé industriel
+  'workspace-3':
+    'https://images.unsplash.com/photo-1697577418970-95d99b5a55cf?auto=format&fit=crop&w=800&q=80', // IA appliquée : puce IA
 }
 
 export default function Expertise() {
@@ -27,13 +31,16 @@ export default function Expertise() {
             custom={i * 0.1}
             variants={fadeUp}
             {...revealProps}
-            className="card overflow-hidden group"
+            className="card overflow-hidden"
           >
-            <div className={`relative h-48 bg-gradient-to-br ${gradients[exp.image]} overflow-hidden`}>
-              <div className="absolute inset-0 bg-noise opacity-40" aria-hidden="true" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-16 h-16 rounded-2xl border border-white/15 bg-white/5 backdrop-blur-sm transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3" />
-              </div>
+            <div className="relative h-48 overflow-hidden">
+              <img
+                src={images[exp.image]}
+                alt={exp.title}
+                loading="lazy"
+                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink-900/50 via-transparent to-transparent" />
             </div>
             <div className="p-7">
               <h3 className="text-h3 font-display font-semibold text-paper mb-2">{exp.title}</h3>
